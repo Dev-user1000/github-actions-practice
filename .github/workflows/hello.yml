@@ -66,6 +66,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql-client
 
+      - name: Check DB Host
+        run: |
+          echo "Checking hostname..."
+          nslookup ${{ secrets.DB_HOST }}
+
       - name: Test PostgreSQL Connection
         env:
           PGPASSWORD: ${{ secrets.DB_PASSWORD }}
