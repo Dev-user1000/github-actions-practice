@@ -94,3 +94,13 @@ jobs:
                 amount INTEGER
               );
             "
+
+      - name: Load Test Data
+        env:
+          PGPASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          psql \
+            -h ${{ secrets.DB_HOST }} \
+            -U ${{ secrets.DB_USER }} \
+            -d ${{ secrets.DB_NAME }} \
+            -f data/load_customer.sql
